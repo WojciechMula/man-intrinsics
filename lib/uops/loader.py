@@ -137,7 +137,9 @@ def parse_ports(tag):
     except KeyError:
         return tuple()
 
-    # we have something like "1*p06+1*p23+1*p237+1*p4"
+    # Older uops.info data uses physical port names such as
+    # "1*p06+1*p23+1*p237+1*p4".  Newer data may also use symbolic
+    # port groups such as "1*ALU+1*LD", "1*STA+1*STD", or "8*UNKNOWN".
     for seq in ports_string.split('+'):
         uops, ports = seq.split('*')
 
@@ -147,6 +149,8 @@ def parse_ports(tag):
             d.ports = ports[2:]
         elif ports.startswith('p'):
             d.ports = ports[1:]
+        elif ports.isidentifier():
+            d.ports = ports
         else:
             assert False, "unsupported syntax: %s" % ports
 
@@ -172,4 +176,3 @@ def optional_int(dict, key):
         return int(dict[key])
     except KeyError:
         pass
-

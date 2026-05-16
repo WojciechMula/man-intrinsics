@@ -115,7 +115,14 @@ def format_port_details(port_details):
     if port_details is None:
         return r'\-'
 
-    return ' '.join('p%s:%d' % (pd.ports, pd.uops) for pd in port_details)
+    return ' '.join('%s:%d' % (format_port_name(pd.ports), pd.uops) for pd in port_details)
+
+
+def format_port_name(ports):
+    if ports.isdigit():
+        return 'p%s' % ports
+
+    return ports
 
 
 def format_throughput(throughput):
